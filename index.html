@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="%CV_LANG%" data-accent="%CV_ACCENT%" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%CV_TITLE%</title>
+    <meta name="description" content="%CV_DESCRIPTION%" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="%CV_TITLE%" />
+    <meta property="og:description" content="%CV_DESCRIPTION%" />
+    <meta property="og:url" content="%CV_URL%" />
+    <link rel="canonical" href="%CV_URL%" />
+    <script type="application/ld+json">
+      %CV_JSON_LD%
+    </script>
+
+    <!-- Apply the saved theme before first paint, so dark mode doesn't flash light on load. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = JSON.parse(localStorage.getItem('cv-theme') || '{}');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.dataset.theme = saved.mode || (dark ? 'dark' : 'light');
+          if (saved.accent) root.dataset.accent = saved.accent;
+        } catch (error) {}
+        if (new URLSearchParams(location.search).has('print')) {
+          root.classList.add('print-preview');
+          root.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Hidden static copy of the contact form, so Netlify Forms can detect its fields. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="name" />
+      <input name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "demo-portfolio-cv",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Online CV / portfolio template: all content lives in one file, and the same page prints as an A4 CV (PDF).",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5184 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5185 --strictPort",
+    "test": "vitest run",
+    "format": "prettier --write src *.json *.js *.html *.md",
+    "build:pages": "vite build --base=/cv-portfolio-template/ && node scripts/prepare-pages.mjs",
+    "deploy": "npm run build:pages && gh-pages -d dist --dotfiles -m \"Deploy site\" -u \"Danilo Lukić <lukic3.dev@gmail.com>\""
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "lucide-react": "1.76.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "gh-pages": "6.3.0",
+    "prettier": "3.10.1",
+    "sass": "1.108.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

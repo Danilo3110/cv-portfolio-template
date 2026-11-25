@@ -1,0 +1,225 @@
+@use 'tokens' as *;
+
+// Main layout: About + Experience on the left, Skills / Education / Languages on the right.
+.layout {
+  display: grid;
+  gap: 0 4rem;
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+.section {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  svg {
+    color: var(--accent);
+  }
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 1.05rem;
+
+  & + p {
+    margin-top: 1rem;
+  }
+}
+
+// Experience timeline
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding-left: 1.75rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 5px;
+    width: 2px;
+    background: var(--line);
+  }
+}
+
+.job {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: calc(-1.75rem + 1px);
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  &:first-child::before {
+    background: var(--accent);
+  }
+}
+
+.job__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.job__role {
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+.job__company {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.job__period {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: right;
+
+  span {
+    display: block;
+    font-size: 0.8rem;
+  }
+}
+
+.job__highlights {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.85rem 0 0.9rem;
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.68em;
+      left: 0;
+      width: 6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+  }
+}
+
+// Sidebar
+
+.skills {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.skills__group h3,
+.subheading {
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.subheading {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+}
+
+.entries {
+  display: grid;
+  gap: 0.85rem;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+.languages {
+  display: grid;
+  gap: 0.85rem;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.1rem 1rem;
+  }
+}
+
+.languages__name {
+  font-weight: 700;
+}
+
+.languages__level {
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.dots {
+  display: inline-flex;
+  grid-row: 1 / span 2;
+  gap: 4px;
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line);
+
+    &.is-on {
+      background: var(--accent);
+    }
+  }
+}
+
+.footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+// Leave room for the floating "Customize" button while the theme picker is shown.
+body:has(.theme-picker) .footer {
+  padding-bottom: 5rem;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}

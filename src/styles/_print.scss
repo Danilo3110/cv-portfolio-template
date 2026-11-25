@@ -1,0 +1,319 @@
+// A4 CV for print / "Save as PDF". The same rules power the in-browser preview (?print),
+// so the PDF layout can be checked without opening the print dialog.
+
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+
+@mixin print-colors {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --ink: #111111;
+  --muted: #4a4a4a;
+  --line: #d9d9d9;
+}
+
+@mixin print-layout {
+  .skip-link,
+  .nav,
+  .theme-picker,
+  .hero__actions,
+  .hero__links,
+  .hero__visual,
+  .project__art,
+  .project__links,
+  .contact,
+  .footer {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    // Slightly wider word spacing: PDF text extraction (e.g. applicant tracking systems)
+    // otherwise sometimes merges words ("Iturn" instead of "I turn").
+    word-spacing: 0.08em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0;
+  }
+
+  * {
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .container {
+    width: auto;
+    margin: 0;
+  }
+
+  // Header: name, role, one-line contact details and a short intro.
+  .hero {
+    display: block;
+    padding: 0 0 3.5mm;
+    margin-bottom: 4.5mm;
+    border-bottom: 1.5pt solid var(--accent);
+  }
+
+  .hero__badge {
+    display: none;
+  }
+
+  .hero__name {
+    margin: 0;
+    font-size: 24pt;
+    letter-spacing: 0;
+  }
+
+  .hero__role {
+    margin-top: 1mm;
+    font-size: 12.5pt;
+  }
+
+  .hero__intro {
+    max-width: none;
+    margin-top: 2.5mm;
+    color: var(--ink);
+    font-size: 9.5pt;
+  }
+
+  .hero__contact-print {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 5mm;
+    margin-top: 2.5mm;
+    color: var(--muted);
+    font-size: 8.5pt;
+  }
+
+  // Two columns, like a classic CV.
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56mm;
+    gap: 8mm;
+  }
+
+  .section {
+    padding: 0;
+    margin: 0 0 4mm;
+    border: 0;
+  }
+
+  .section__title {
+    margin-bottom: 2.5mm;
+    padding-bottom: 1mm;
+    border-bottom: 0.75pt solid var(--line);
+    color: var(--accent);
+    font-size: 10pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .about p {
+    color: var(--ink);
+    font-size: 9.5pt;
+
+    & + p {
+      margin-top: 1.5mm;
+    }
+  }
+
+  .timeline {
+    gap: 3mm;
+    padding-left: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .job {
+    break-inside: avoid;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .job__role {
+    font-size: 10.5pt;
+  }
+
+  .job__company,
+  .job__period {
+    font-size: 8.5pt;
+  }
+
+  .job__highlights {
+    gap: 0.6mm;
+    margin: 1.5mm 0 2mm;
+    font-size: 9pt;
+  }
+
+  .tags {
+    gap: 1mm;
+
+    li {
+      padding: 0.2mm 1.6mm;
+      border: 0.5pt solid var(--line);
+      background: none;
+      color: var(--ink);
+      font-size: 7.5pt;
+    }
+  }
+
+  .skills {
+    gap: 3mm;
+  }
+
+  .skills__group h3,
+  .subheading {
+    margin-bottom: 1.2mm;
+    font-size: 7.5pt;
+  }
+
+  .subheading {
+    margin-top: 3mm;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .entries {
+    gap: 2mm;
+
+    h3 {
+      font-size: 9.5pt;
+    }
+
+    p {
+      font-size: 8.5pt;
+    }
+  }
+
+  .languages {
+    gap: 2mm;
+  }
+
+  .languages__level {
+    font-size: 8.5pt;
+  }
+
+  .dots span {
+    width: 2mm;
+    height: 2mm;
+  }
+
+  // Projects: a compact two-column list without illustrations.
+  .projects-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 8mm;
+  }
+
+  .project {
+    border: 0;
+    border-radius: 0;
+    break-inside: avoid;
+    transform: none !important;
+  }
+
+  .project__body {
+    gap: 1mm;
+    padding: 0;
+  }
+
+  .project__title {
+    font-size: 10pt;
+  }
+
+  .project__desc {
+    font-size: 8.5pt;
+  }
+}
+
+@media print {
+  :root,
+  html[data-theme] {
+    @include print-colors;
+
+    // Keep the paper (page margins) white even when the site is in dark mode.
+    color-scheme: light;
+    background: #ffffff;
+  }
+
+  .print-banner {
+    display: none !important;
+  }
+
+  .page {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  @include print-layout;
+}
+
+// In-browser preview (?print): the page looks like an A4 sheet on a gray background.
+html.print-preview {
+  @include print-colors;
+  @include print-layout;
+
+  body {
+    background: #d4d4d8;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 88px auto 40px;
+    padding: 12mm 13mm;
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25) !important;
+  }
+}
+
+.print-banner {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 1.5rem;
+  background: #18181b;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn--ghost {
+    border-color: #3f3f46;
+    background: transparent;
+    color: #ffffff;
+  }
+}

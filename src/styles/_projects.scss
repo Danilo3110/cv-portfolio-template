@@ -1,0 +1,116 @@
+@use 'tokens' as *;
+
+.projects-grid {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+}
+
+.project__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.project__title {
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+.project__desc {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.project__links {
+  display: flex;
+  gap: 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+// SVG illustration colors (follow the theme and accent)
+
+.art-bg {
+  fill: var(--accent-soft);
+}
+
+.art-card {
+  fill: var(--surface);
+}
+
+.art-soft {
+  fill: var(--surface-2);
+}
+
+.art-line {
+  fill: var(--line);
+}
+
+.art-muted {
+  fill: color-mix(in srgb, var(--muted) 35%, var(--surface));
+}
+
+.art-ink {
+  fill: var(--ink);
+}
+
+.art-accent {
+  fill: var(--accent);
+}
+
+.art-accent-soft {
+  fill: color-mix(in srgb, var(--accent) 35%, var(--surface));
+}
+
+.art-line-stroke {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+}
+
+.art-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-width: 6;
+}

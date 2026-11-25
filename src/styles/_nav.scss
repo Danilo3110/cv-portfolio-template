@@ -1,0 +1,134 @@
+@use 'tokens' as *;
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  isolation: isolate;
+
+  // The blur lives on a pseudo-element: backdrop-filter on .nav itself would trap the fixed
+  // mobile menu inside the header.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--nav-h);
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.nav__links {
+  display: none;
+  gap: 0.25rem;
+
+  @include up($bp-md) {
+    display: flex;
+  }
+
+  a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-current='true'] {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+  }
+}
+
+[data-theme='dark'] .nav__links a[aria-current='true'] {
+  color: var(--accent);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav__cv {
+  display: none;
+
+  @include up($bp-sm) {
+    display: inline-flex;
+  }
+}
+
+.nav__toggle {
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.nav__mobile {
+  position: fixed;
+  inset: var(--nav-h) 0 auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include up($bp-md) {
+    display: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  li:last-child a {
+    border-bottom: 0;
+  }
+}
