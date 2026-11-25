@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-accent="indigo" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lena Vuković · Frontend Developer</title>
+    <meta name="description" content="Frontend developer from Novi Sad, Serbia. I build fast, accessible web apps with React and TypeScript." />
+    <link rel="icon" type="image/svg+xml" href="/cv-portfolio-template/favicon.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Lena Vuković · Frontend Developer" />
+    <meta property="og:description" content="Frontend developer from Novi Sad, Serbia. I build fast, accessible web apps with React and TypeScript." />
+    <meta property="og:url" content="https://danilo3110.github.io/cv-portfolio-template/" />
+    <link rel="canonical" href="https://danilo3110.github.io/cv-portfolio-template/" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Lena Vuković","jobTitle":"Frontend Developer","email":"mailto:hello@example.com","address":{"@type":"PostalAddress","addressLocality":"Novi Sad, Serbia"},"url":"https://danilo3110.github.io/cv-portfolio-template/","sameAs":["https://github.com/","https://www.linkedin.com/"]}
+    </script>
+
+    <!-- Apply the saved theme before first paint, so dark mode doesn't flash light on load. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = JSON.parse(localStorage.getItem('cv-theme') || '{}');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.dataset.theme = saved.mode || (dark ? 'dark' : 'light');
+          if (saved.accent) root.dataset.accent = saved.accent;
+        } catch (error) {}
+        if (new URLSearchParams(location.search).has('print')) {
+          root.classList.add('print-preview');
+          root.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/cv-portfolio-template/assets/index-C-dUJFal.js"></script>
+    <link rel="stylesheet" crossorigin href="/cv-portfolio-template/assets/index-C5jkPpz6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Hidden static copy of the contact form, so Netlify Forms can detect its fields. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="name" />
+      <input name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
+  </body>
+</html>
