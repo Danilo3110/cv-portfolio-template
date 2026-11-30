@@ -35,6 +35,8 @@ React 19 · Vite · SCSS · lucide-react · Vitest
 
 ## Getting started
 
+Requires Node.js 24 or newer (see `engines` in `package.json`).
+
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:5184
@@ -53,4 +55,6 @@ On Windows you can also double-click `start.cmd`.
 
 The person, companies and projects in this demo are fictional.
 
-© 2026 Danilo Lukić. All rights reserved.
+## License
+
+No license has been specified. © 2026 Danilo Lukić, all rights reserved.
